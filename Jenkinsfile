@@ -59,5 +59,38 @@ pipeline {
 
 
 
+stage('Deploy to Kubernetes') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'k8s-deployer-token',
+                variable: 'K8S_TOKEN'
+            )
+        ]) {
+            sh '''
+                set +x
+
+                kubectl \
+                  --server=https://host.docker.internal:14335 \
+                  --certificate-authority=/tmp/ca.crt \
+                  --tls-server-name=localhost \
+                  --token="$K8S_TOKEN" \
+                  set image deployment/cicd-demo \
+                  cicd-demo=ranjitha1823/cicd-demo:${BUILD_NUMBER} \
+                  -n cicd-demo
+
+                kubectl \
+                  --server=https://host.docker.internal:14335 \
+                  --certificate-authority=/tmp/ca.crt \
+                  --tls-server-name=localhost \
+                  --token="$K8S_TOKEN" \
+                  rollout status deployment/cicd-demo \
+                  -n cicd-demo \
+                  --timeout=120s
+            '''
+        }
     }
+}
+
+}
 }
