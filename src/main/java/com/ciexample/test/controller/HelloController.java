@@ -17,5 +17,13 @@ public class HelloController {
                 "version", "1.0"
         );
     }
+
+    @GetMapping("/api/greet")
+    public Map<String, String> greet() {
+        return Map.of(
+                "message", "Welcome to our CI/CD pipeline!",
+                "developer", "ranjitha"
+        );
+    }
 }
 
