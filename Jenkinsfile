@@ -24,5 +24,11 @@ pipeline {
                 echo 'Build and tests completed'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t cicd-demo:${BUILD_NUMBER} .'
+            }
+        }
     }
 }
