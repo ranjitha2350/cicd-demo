@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven-3.9'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -10,13 +14,14 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Spring Boot application'
+                sh 'mvn -version'
+                sh 'mvn clean package'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running unit tests'
+                echo 'Build and tests completed'
             }
         }
     }
